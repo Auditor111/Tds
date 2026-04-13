@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India TDS Handbook – FY 2025-26</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2744;
+  --navy-mid: #1e3f6e;
+  --navy-lt: #2d5fa3;
+  --gold: #c9922b;
+  --gold-lt: #f5e6c8;
+  --gold-pale: #fdf7ee;
+  --cream: #f8f5f0;
+  --white: #ffffff;
+  --red: #8b1a1a;
+  --red-lt: #fde8e8;
+  --green: #1a5c3a;
+  --green-lt: #e6f4ec;
+  --orange: #b84a0a;
+  --orange-lt: #fef0e6;
+  --text: #1a1a2e;
+  --text-mid: #3d4466;
+  --text-lt: #6b7280;
+  --border: #ddd6c8;
+  --shadow: rgba(15,39,68,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── SIDEBAR ──────────────────────────────────────────── */
+#sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 280px; height: 100vh;
+  background: var(--navy);
+  display: flex; flex-direction: column;
+  z-index: 100;
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+}
+
+.sidebar-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 4px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.sidebar-search {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+
+.sidebar-search input {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 9px 14px 9px 36px;
+  color: white;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+}
+
+.sidebar-search input::placeholder { color: rgba(255,255,255,0.3); }
+.sidebar-search input:focus { border-color: var(--gold); }
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.nav-section-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  padding: 14px 24px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px 9px 24px;
+  cursor: pointer;
+  color: rgba(255,255,255,0.6);
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(201,146,43,0.15); color: var(--gold); border-left-color: var(--gold); font-weight: 600; }
+
+.nav-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  opacity: 0.7;
+  flex-shrink: 0;
+  width: 20px;
+}
+
+.nav-item.active .nav-num { opacity: 1; }
+
+/* ── MAIN CONTENT ──────────────────────────────────────── */
+#main {
+  margin-left: 280px;
+  min-height: 100vh;
+}
+
+/* ── HERO ──────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a6e 50%, #0a1e3d 100%);
+  color: white;
+  padding: 70px 60px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,146,43,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.hero-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+
+.hero-title span { color: var(--gold); }
+
+.hero-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 300;
+  max-width: 580px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.75);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ── STATS BAR ────────────────────────────────────────── */
+.stats-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: stretch;
+}
+
+.stat-item {
+  flex: 1;
+  padding: 18px 24px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.stat-item:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--navy);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--text-lt);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── CONTENT AREA ─────────────────────────────────────── */
+.content-area {
+  padding: 40px 56px;
+  max-width: 960px;
+}
+
+/* ── CHAPTER SECTIONS ─────────────────────────────────── */
+.chapter {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.chapter.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter-header {
+  margin-bottom: 32px;
+}
+
+.ch-kicker {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ch-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 16px;
+}
+
+.section-head {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--navy-mid);
+  margin: 32px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--gold);
+}
+
+.section-head-sm {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 22px 0 8px;
+  letter-spacing: 0.01em;
+}
+
+p {
+  color: var(--text-mid);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+/* ── TABLES ───────────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 24px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+thead tr { background: var(--navy); }
+thead th {
+  padding: 12px 16px;
+  text-align: left;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { background: #f8f5f0; }
+tbody tr:nth-child(odd) { background: white; }
+tbody tr:hover { background: var(--gold-pale); transition: background 0.15s; }
+
+tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid #ebe5da;
+  color: var(--text-mid);
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+.rate-table thead { }
+.rate-table .highlight-row td { background: var(--gold-pale); font-weight: 600; color: var(--navy); }
+
+/* ── INFO BOXES ───────────────────────────────────────── */
+.info-box {
+  border-radius: 10px;
+  padding: 18px 22px;
+  margin: 16px 0;
+  border-left: 4px solid;
+}
+
+.info-box .box-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.info-box ul { padding-left: 18px; }
+.info-box li { margin-bottom: 5px; font-size: 13.5px; line-height: 1.55; }
+
+.box-note { background: #e8f0fb; border-color: #2d5fa3; }
+.box-note .box-title { color: #1e3f6e; }
+.box-note li { color: #2d3a5c; }
+
+.box-warn { background: var(--red-lt); border-color: var(--red); }
+.box-warn .box-title { color: var(--red); }
+.box-warn li { color: #5a1515; }
+
+.box-tip { background: var(--green-lt); border-color: var(--green); }
+.box-tip .box-title { color: var(--green); }
+.box-tip li { color: #1a3d2b; }
+
+.box-orange { background: var(--orange-lt); border-color: var(--orange); }
+.box-orange .box-title { color: var(--orange); }
+.box-orange li { color: #6b2d08; }
+
+.box-gold { background: var(--gold-lt); border-color: var(--gold); }
+.box-gold .box-title { color: #7a5a12; }
+.box-gold li { color: #5a4010; }
+
+/* ── EXAMPLE BOXES ────────────────────────────────────── */
+.example-box {
+  background: white;
+  border: 1.5px solid #c8daf5;
+  border-radius: 12px;
+  margin: 18px 0;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(45,95,163,0.08);
+}
+
+.example-header {
+  background: linear-gradient(90deg, #1e3f6e, #2d5fa3);
+  color: white;
+  padding: 11px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.example-header::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 10px;
+}
+
+.example-body {
+  padding: 18px 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text);
+}
+
+.example-body .line-label { color: var(--text-lt); }
+.example-body .line-result { color: var(--navy); font-weight: 600; }
+.example-body .line-tds { color: var(--green); font-weight: 700; font-size: 13.5px; }
+.example-body .line-divider { border: none; border-top: 1px dashed #d0d8e8; margin: 8px 0; }
+
+/* ── JOURNAL ENTRY ─────────────────────────────────────── */
+.journal-box {
+  background: var(--gold-pale);
+  border: 1.5px solid #d4b880;
+  border-radius: 10px;
+  margin: 18px 0;
+  overflow: hidden;
+}
+
+.journal-title {
+  background: var(--gold);
+  color: white;
+  padding: 10px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.journal-table { width: 100%; border-collapse: collapse; }
+.journal-table td {
+  padding: 9px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(201,146,43,0.2);
+}
+
+.journal-table td:nth-child(2),
+.journal-table td:nth-child(3) {
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.journal-table tr:last-child td { border-bottom: none; }
+.journal-table .j-italic td:first-child { font-style: italic; color: var(--text-lt); font-size: 12px; }
+
+/* ── RATE CARD GRID ────────────────────────────────────── */
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.rate-card {
+  background: white;
+  border-radius: 10px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 1px 6px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.rate-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--shadow);
+  border-color: var(--gold);
+}
+
+.rate-card .rc-section {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--navy-lt);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.rate-card .rc-nature {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.rate-card .rc-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rate-card .rc-rate {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.rate-card .rc-thresh {
+  font-size: 11px;
+  color: var(--text-lt);
+  text-align: right;
+  line-height: 1.3;
+}
+
+.rate-card .rc-thresh strong { color: var(--gold); font-weight: 700; display: block; }
+
+/* ── CALCULATOR ────────────────────────────────────────── */
+.calc-container {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  margin: 20px 0;
+  box-shadow: 0 3px 16px var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.calc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--gold-lt);
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--cream);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus { border-color: var(--navy-lt); background: white; }
+
+.calc-btn {
+  width: 100%;
+  padding: 13px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.calc-btn:hover { background: var(--navy-mid); transform: translateY(-1px); }
+.calc-btn:active { transform: translateY(0); }
+
+.calc-result {
+  display: none;
+  background: var(--navy);
+  color: white;
+  border-radius: 10px;
+  padding: 20px 22px;
+  margin-top: 14px;
+}
+
+.calc-result.show { display: block; animation: fadeIn 0.3s ease; }
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+}
+
+.result-row:last-child { border-bottom: none; padding-bottom: 0; }
+.result-row.result-total { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--gold); }
+.result-row.result-total .result-val { font-size: 22px; font-weight: 900; color: var(--gold); font-family: 'Playfair Display', serif; }
+.result-label { color: rgba(255,255,255,0.6); font-size: 13px; }
+.result-val { font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+
+/* ── DUE DATE CALENDAR ─────────────────────────────────── */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.cal-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 6px var(--shadow);
+}
+
+.cal-month {
+  background: var(--navy-mid);
+  color: white;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cal-events { padding: 10px 14px; }
+
+.cal-event {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px dashed #eee;
+  font-size: 12px;
+}
+
+.cal-event:last-child { border-bottom: none; }
+
+.cal-date {
+  background: var(--gold-lt);
+  color: var(--gold);
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.cal-desc { color: var(--text-mid); line-height: 1.35; }
+
+/* ── FAQ ───────────────────────────────────────────────── */
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+.faq-q {
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--navy);
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.faq-q:hover { background: var(--gold-pale); }
+
+.faq-icon {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  background: var(--navy);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 0.3s, background 0.2s;
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+
+.faq-a {
+  display: none;
+  padding: 0 20px 16px;
+  color: var(--text-mid);
+  font-size: 13.5px;
+  line-height: 1.7;
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+}
+
+.faq-item.open .faq-a { display: block; animation: fadeIn 0.25s ease; }
+
+/* ── PENALTY CARD ──────────────────────────────────────── */
+.penalty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.penalty-card {
+  background: white;
+  border-radius: 10px;
+  padding: 18px 20px;
+  border-top: 3px solid;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.penalty-card.p-red { border-top-color: var(--red); }
+.penalty-card.p-orange { border-top-color: var(--orange); }
+.penalty-card.p-navy { border-top-color: var(--navy); }
+
+.p-section { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-lt); margin-bottom: 5px; }
+.p-title { font-weight: 700; color: var(--navy); font-size: 14px; margin-bottom: 8px; }
+.p-rate { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.penalty-card.p-red .p-rate { color: var(--red); }
+.penalty-card.p-orange .p-rate { color: var(--orange); }
+.penalty-card.p-navy .p-rate { color: var(--navy); }
+.p-note { font-size: 12px; color: var(--text-lt); line-height: 1.4; }
+
+/* ── SEARCH HIGHLIGHT ──────────────────────────────────── */
+.search-highlight { background: #fff3b0; border-radius: 2px; }
+.search-no-results { color: var(--text-lt); font-style: italic; padding: 8px 0; }
+
+/* ── MOBILE TOGGLE ─────────────────────────────────────── */
+#nav-toggle {
+  display: none;
+  position: fixed;
+  top: 14px; left: 14px;
+  z-index: 200;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  width: 42px; height: 42px;
+  cursor: pointer;
+  font-size: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+/* ── PROGRESS BAR ──────────────────────────────────────── */
+.read-progress {
+  position: fixed;
+  top: 0; left: 280px; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s;
+  z-index: 50;
+}
+
+/* ── BACK TO TOP ───────────────────────────────────────── */
+#back-top {
+  position: fixed;
+  right: 28px; bottom: 28px;
+  width: 44px; height: 44px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  box-shadow: 0 3px 12px var(--shadow);
+  z-index: 50;
+}
+
+#back-top.show { opacity: 1; transform: translateY(0); }
+#back-top:hover { background: var(--navy-mid); }
+
+/* ── PRINT / DISCLAIMER ────────────────────────────────── */
+.disclaimer {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 12px;
+  color: var(--text-lt);
+  margin-top: 40px;
+  line-height: 1.6;
+}
+
+hr.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+  #sidebar.open {
+    transform: translateX(0);
+    box-shadow: 4px 0 30px rgba(0,0,0,0.3);
+  }
+  #main { margin-left: 0; }
+  .read-progress { left: 0; }
+  #nav-toggle { display: flex; }
+  .overlay.show { display: block; }
+  .content-area { padding: 24px 20px; }
+  .hero { padding: 60px 20px 40px; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .calendar-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 540px) {
+  .stats-bar { flex-wrap: wrap; }
+  .stat-item { flex: 0 0 50%; }
+  .calendar-grid { grid-template-columns: 1fr; }
+  .rate-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<button id="nav-toggle" onclick="toggleSidebar()">☰</button>
+<div class="read-progress" id="read-progress"></div>
+
+<!-- ── SIDEBAR ── -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Ministry of Finance · India</div>
+    <div class="sidebar-title">TDS Handbook</div>
+    <div class="sidebar-sub">FY 2025–26 / AY 2026–27</div>
+  </div>
+  <div class="sidebar-search">
+    <input type="text" id="search-input" placeholder="Search sections…" oninput="handleSearch(this.value)">
+  </div>
+  <div class="sidebar-nav" id="sidebar-nav">
+    <div class="nav-section-label">Foundations</div>
+    <a class="nav-item active" onclick="showChapter('ch-intro')"><span class="nav-num">00</span>Overview & Basics</a>
+    <a class="nav-item" onclick="showChapter('ch-compliance')"><span class="nav-num">01</span>Due Dates & Returns</a>
+    <div class="nav-section-label">Salary & PF</div>
+    <a class="nav-item" onclick="showChapter('ch-salary')"><span class="nav-num">192</span>TDS on Salary</a>
+    <a class="nav-item" onclick="showChapter('ch-pf')"><span class="nav-num">192A</span>PF Withdrawal</a>
+    <div class="nav-section-label">Business Payments</div>
+    <a class="nav-item" onclick="showChapter('ch-contractor')"><span class="nav-num">194C</span>Contractors</a>
+    <a class="nav-item" onclick="showChapter('ch-professional')"><span class="nav-num">194J</span>Professional Fees</a>
+    <a class="nav-item" onclick="showChapter('ch-commission')"><span class="nav-num">194H</span>Commission & Brokerage</a>
+    <div class="nav-section-label">Property & Rent</div>
+    <a class="nav-item" onclick="showChapter('ch-rent')"><span class="nav-num">194I</span>Rent (Business)</a>
+    <a class="nav-item" onclick="showChapter('ch-property')"><span class="nav-num">194IA</span>Property Purchase</a>
+    <a class="nav-item" onclick="showChapter('ch-indrent')"><span class="nav-num">194IB</span>Rent (Individual)</a>
+    <div class="nav-section-label">Interest & Dividends</div>
+    <a class="nav-item" onclick="showChapter('ch-interest')"><span class="nav-num">194A</span>Interest Payments</a>
+    <a class="nav-item" onclick="showChapter('ch-dividend')"><span class="nav-num">194</span>Dividends</a>
+    <div class="nav-section-label">Modern Provisions</div>
+    <a class="nav-item" onclick="showChapter('ch-ecomm')"><span class="nav-num">194O</span>E-Commerce</a>
+    <a class="nav-item" onclick="showChapter('ch-goods')"><span class="nav-num">194Q</span>Goods Purchase</a>
+    <a class="nav-item" onclick="showChapter('ch-perq')"><span class="nav-num">194R</span>Benefits & Perquisites</a>
+    <a class="nav-item" onclick="showChapter('ch-vda')"><span class="nav-num">194S</span>VDA / Crypto</a>
+    <a class="nav-item" onclick="showChapter('ch-cash')"><span class="nav-num">194N</span>Cash Withdrawals</a>
+    <div class="nav-section-label">NRI & Cross-Border</div>
+    <a class="nav-item" onclick="showChapter('ch-nri')"><span class="nav-num">195</span>NRI Payments</a>
+    <div class="nav-section-label">Compliance & Tools</div>
+    <a class="nav-item" onclick="showChapter('ch-penalties')"><span class="nav-num">⚖</span>Penalties & Interest</a>
+    <a class="nav-item" onclick="showChapter('ch-calculator')"><span class="nav-num">⟁</span>TDS Calculator</a>
+    <a class="nav-item" onclick="showChapter('ch-reckoner')"><span class="nav-num">≡</span>Rate Reckoner</a>
+    <a class="nav-item" onclick="showChapter('ch-calendar')"><span class="nav-num">◷</span>Compliance Calendar</a>
+    <a class="nav-item" onclick="showChapter('ch-faq')"><span class="nav-num">?</span>FAQs</a>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main id="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-kicker">Income Tax Act, 1961 · Finance Act 2025</div>
+  <div class="hero-title">India <span>TDS</span> Handbook</div>
+  <div class="hero-sub">Complete reference for Tax Deducted at Source — rates, thresholds, computations, and compliance calendar for FY 2025–26 / AY 2026–27.</div>
+  <div class="hero-chips">
+    <span class="chip">30+ Sections Covered</span>
+    <span class="chip">Live TDS Calculator</span>
+    <span class="chip">Practical Examples</span>
+    <span class="chip">Finance Act 2025 Updated</span>
+    <span class="chip">Journal Entries</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">30+</span><span class="stat-label">TDS Sections</span></div>
+  <div class="stat-item"><span class="stat-num">₹200</span><span class="stat-label">234E Penalty/day</span></div>
+  <div class="stat-item"><span class="stat-num">1.5%</span><span class="stat-label">Late Deposit Interest/mo</span></div>
+  <div class="stat-item"><span class="stat-num">30%</span><span class="stat-label">40(a)(ia) Disallowance</span></div>
+  <div class="stat-item"><span class="stat-num">90+</span><span class="stat-label">DTAA Countries</span></div>
+</div>
+
+<div class="content-area">
+
+<!-- ════════════════════════════════════════════════
+     CH-INTRO
+════════════════════════════════════════════════ -->
+<div id="ch-intro" class="chapter active">
+  <div class="chapter-header">
+    <div class="ch-kicker">Chapter 01</div>
+    <div class="ch-title">TDS Fundamentals & Key Concepts</div>
+  </div>
+
+  <p>Tax Deducted at Source (TDS) is a mechanism under the Income Tax Act, 1961, where the person making a payment deducts tax at a prescribed rate before remitting the balance to the recipient. The deducted amount is deposited with the Government, and is treated as advance tax paid by the payee.</p>
+
+  <div class="info-box box-note">
+    <div class="box-title">🎯 Policy Objectives of TDS</div>
+    <ul>
+      <li>Ensures regular and timely Government revenue collection</li>
+      <li>Creates transaction-level disclosure, reducing tax evasion</li>
+      <li>Brings more transactions into the tax net</li>
+    </ul>
+  </div>
+
+  <div class="section-head">Key Parties in TDS</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Party</th><th>Role</th><th>Obligation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Deductor</strong></td><td>Person/entity making payment</td><td>Deduct, deposit, file returns</td></tr>
+        <tr><td><strong>Deductee</strong></td><td>Person/entity receiving payment</td><td>Furnish PAN; claim TDS credit</td></tr>
+        <tr><td><strong>Government</strong></td><td>Recipient of deducted tax</td><td>Issue credit via Form 26AS / AIS</td></tr>
+        <tr><td><strong>TRACES</strong></td><td>TDS reconciliation portal</td><td>Validate, reconcile, issue certificates</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">TAN – Tax Deduction Account Number</div>
+  <p>Every deductor must obtain a <strong>TAN</strong> (10-digit alphanumeric, e.g. <code>BLRX00000X</code>) under Section 203A before any TDS deduction. File <strong>Form 49B</strong> to apply.</p>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ Penalty for TAN Default</div>
+    <ul>
+      <li>Penalty of <strong>₹10,000</strong> under Section 272BB for failure to obtain or quote TAN</li>
+      <li>TAN must be quoted on all challans, certificates, returns, and correspondence</li>
+      <li>Exception: Individuals/HUF deducting under 194M or 194IB do not need TAN</li>
+    </ul>
+  </div>
+
+  <div class="section-head">TDS Trigger: Credit vs Payment</div>
+  <p>TDS is deducted at the <strong>earlier of</strong>: (a) crediting the amount to the payee's account, or (b) actual payment in cash, cheque, draft, or any other mode. Crediting a "Suspense Account" or "Payable Account" also triggers TDS.</p>
+
+  <div class="section-head">GST and TDS</div>
+  <div class="info-box box-gold">
+    <div class="box-title">📋 CBDT Circular No. 23/2017</div>
+    <ul>
+      <li>Where GST is <strong>separately mentioned</strong> on the invoice → TDS on amount <strong>excluding GST</strong></li>
+      <li>Where GST is <strong>not separately mentioned</strong> → TDS on the <strong>total invoice amount</strong></li>
+    </ul>
+  </div>
+
+  <div class="section-head">Section 206AA – No PAN = Higher TDS</div>
+  <p>If a deductee fails to furnish their PAN, TDS must be deducted at the <strong>higher of</strong>: rate specified in the section, <strong>20%</strong>, or rate in force.</p>
+
+  <div class="section-head">Section 206AB – Non-Filer Higher TDS</div>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ Section 206AB – Effective from 01.07.2021</div>
+    <ul>
+      <li>Applies to "Specified Persons" who have NOT filed ITR for both of the two preceding years AND their TDS/TCS aggregate exceeds ₹50,000 in each of those years</li>
+      <li>Rate: Higher of (a) <strong>twice the applicable TDS rate</strong>, or (b) <strong>5%</strong></li>
+      <li>Does NOT apply to salary (192), PF (192A), lottery (194B), horse race (194BB), or NRI payments (195)</li>
+      <li>Deductors must check compliance status on TRACES 'Compliance Check' portal</li>
+    </ul>
+  </div>
+
+  <div class="section-head">Section 197 – Lower / Nil Deduction</div>
+  <p>A deductee may apply in <strong>Form 13</strong> (online on TRACES) to the Assessing Officer for a certificate authorising deduction at a lower or nil rate.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Application Form</td><td>Form 13 (online on TRACES)</td></tr>
+        <tr><td>Validity</td><td>As specified in certificate (maximum: end of FY)</td></tr>
+        <tr><td>Deductor's Obligation</td><td>Follow certificate instructions; quote certificate number on return</td></tr>
+        <tr><td>Without Certificate</td><td>No lower deduction allowed even if income is below taxable limit</td></tr>
+        <tr><td>194C Special Rule</td><td>Transporter with valid PAN can furnish declaration for nil deduction</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">Grossing Up Formula</div>
+  <div class="example-box">
+    <div class="example-header">Example: Grossing Up</div>
+    <div class="example-body">
+      Agreed Net Salary: ₹5,00,000 | TDS Rate: 20%<br>
+      <hr class="line-divider">
+      <span class="line-label">Grossed-Up Income</span>  = Net ÷ (1 – Rate)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= ₹5,00,000 ÷ (1 – 0.20) = ₹5,00,000 ÷ 0.80<br>
+      <hr class="line-divider">
+      <span class="line-tds">Grossed-Up Income  = ₹6,25,000</span><br>
+      <span class="line-result">TDS              = ₹6,25,000 × 20% = ₹1,25,000</span><br>
+      <span class="line-result">Net Payment      = ₹6,25,000 – ₹1,25,000 = ₹5,00,000 ✓</span>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> This handbook is for educational reference based on provisions of the Income Tax Act, 1961 and Finance Act 2025. Always verify latest CBDT circulars and notifications. This is not legal or tax advice. Consult a qualified CA for specific matters.
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-COMPLIANCE
+════════════════════════════════════════════════ -->
+<div id="ch-compliance" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Chapter 02</div>
+    <div class="ch-title">Due Dates, Returns & Compliance</div>
+  </div>
+
+  <div class="section-head">TDS Deposit Due Dates</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Month</th><th>Due Date</th></tr></thead>
+      <tbody>
+        <tr><td>Non-Government Deductor</td><td>April to February</td><td><strong>7th of following month</strong></td></tr>
+        <tr><td>Non-Government Deductor</td><td>March</td><td><strong>30th April</strong></td></tr>
+        <tr><td>Government (own account)</td><td>Any month</td><td><strong>Same day as deduction</strong></td></tr>
+        <tr><td>Government (treasury challan)</td><td>Any month</td><td><strong>7th of following month</strong></td></tr>
+        <tr><td>Property (194IA) / Rent (194IB)</td><td>Any month</td><td><strong>30 days from month-end</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">Quarterly Return Due Dates</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Quarter</th><th>Period</th><th>Due Date</th><th>Form</th></tr></thead>
+      <tbody>
+        <tr><td>Q1</td><td>April – June</td><td>31st July</td><td>24Q / 26Q / 27Q</td></tr>
+        <tr><td>Q2</td><td>July – September</td><td>31st October</td><td>24Q / 26Q / 27Q</td></tr>
+        <tr><td>Q3</td><td>October – December</td><td>31st January</td><td>24Q / 26Q / 27Q</td></tr>
+        <tr><td>Q4</td><td>January – March</td><td><strong>31st May</strong></td><td>24Q / 26Q / 27Q</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">TDS Return Forms – Quick Guide</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Form</th><th>Purpose</th><th>Filed By</th></tr></thead>
+      <tbody>
+        <tr><td><strong>24Q</strong></td><td>TDS on Salary (Section 192)</td><td>Employer</td></tr>
+        <tr><td><strong>26Q</strong></td><td>TDS on non-salary payments to residents</td><td>Deductor</td></tr>
+        <tr><td><strong>27Q</strong></td><td>TDS on payments to Non-Residents</td><td>Deductor</td></tr>
+        <tr><td><strong>27EQ</strong></td><td>TCS (Tax Collected at Source)</td><td>Collector</td></tr>
+        <tr><td><strong>26QB</strong></td><td>TDS on immovable property (194IA)</td><td>Buyer</td></tr>
+        <tr><td><strong>26QC</strong></td><td>TDS on rent by individual/HUF (194IB)</td><td>Tenant</td></tr>
+        <tr><td><strong>26QD</strong></td><td>Payments under 194M</td><td>Individual/HUF</td></tr>
+        <tr><td><strong>26QE</strong></td><td>VDA transactions (194S)</td><td>Buyer of VDA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">Section 234E – Late Filing Fee</div>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ Section 234E – Mandatory Fee (Cannot be Waived)</div>
+    <ul>
+      <li><strong>₹200 per day</strong> of delay, subject to maximum of the TDS amount in the return</li>
+      <li>Charged from the day after the due date until actual date of filing</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: Section 234E Computation</div>
+    <div class="example-body">
+      Q1 Return Due: 31 July | Filed On: 15 September = 46 days late<br>
+      TDS in Return: ₹12,000<br>
+      <hr class="line-divider">
+      Late Fee = 46 × ₹200 = ₹9,200<br>
+      Maximum = TDS Amount = ₹12,000<br>
+      <span class="line-tds">Late Fee Payable = ₹9,200 (since ₹9,200 &lt; ₹12,000)</span>
+    </div>
+  </div>
+
+  <div class="section-head">TDS Certificates</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Certificate</th><th>For</th><th>Issued By</th><th>Due Date</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Form 16</strong></td><td>Salary TDS (Sec 192)</td><td>Employer</td><td>15th June after FY end</td></tr>
+        <tr><td><strong>Form 16A</strong></td><td>Non-salary TDS</td><td>Deductor</td><td>15 days from return due date</td></tr>
+        <tr><td><strong>Form 16B</strong></td><td>Property TDS (194IA)</td><td>Buyer</td><td>15 days from 26QB due date</td></tr>
+        <tr><td><strong>Form 16C</strong></td><td>Rent TDS (194IB)</td><td>Tenant</td><td>15 days from 26QC due date</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">Form 26AS vs AIS</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Form 26AS</th><th>AIS</th></tr></thead>
+      <tbody>
+        <tr><td>Coverage</td><td>TDS, TCS, Advance Tax, Self-Assessment</td><td>TDS, TCS, SFT, Dividends, Interest, GST, property, mutual funds</td></tr>
+        <tr><td>Access</td><td>TRACES / IT Portal</td><td>Income Tax Portal (AIS section)</td></tr>
+        <tr><td>Purpose</td><td>TDS credit reconciliation</td><td>Complete income disclosure</td></tr>
+        <tr><td>Update Frequency</td><td>Post-return processing</td><td>Near real-time</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-SALARY
+════════════════════════════════════════════════ -->
+<div id="ch-salary" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 192</div>
+    <div class="ch-title">TDS on Salary</div>
+  </div>
+
+  <div class="info-box box-note">
+    <div class="box-title">Section 192 Snapshot</div>
+    <ul>
+      <li><strong>Who Deducts:</strong> Employer paying salary to employee</li>
+      <li><strong>Rate:</strong> Applicable income tax slab rate at average rate</li>
+      <li><strong>Threshold:</strong> Total income exceeding basic exemption limit</li>
+      <li><strong>Return:</strong> Form 24Q (quarterly)</li>
+      <li><strong>Certificate:</strong> Form 16 (by 15th June)</li>
+    </ul>
+  </div>
+
+  <div class="section-head">New vs Old Tax Regime – FY 2025-26</div>
+  <div class="info-box box-gold">
+    <div class="box-title">Finance Act 2025: New Regime is now Default</div>
+    <ul>
+      <li>New Tax Regime under Section 115BAC is the default from AY 2026-27</li>
+      <li>Employee must explicitly opt for old regime by communicating to employer before April</li>
+      <li>Standard Deduction: ₹75,000 (new regime) / ₹50,000 (old regime)</li>
+      <li>Rebate u/s 87A: ₹25,000 for income up to ₹12,00,000 (new regime) → effective nil tax up to ₹12L</li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Slab</th><th>New Regime (Default)</th><th>Old Regime</th></tr></thead>
+      <tbody>
+        <tr><td>Up to ₹3,00,000</td><td>Nil</td><td>Nil</td></tr>
+        <tr><td>₹3,00,001 – ₹6,00,000</td><td>5%</td><td>5% (up to ₹5L)</td></tr>
+        <tr><td>₹6,00,001 – ₹9,00,000</td><td>10%</td><td>20% (₹5L–₹10L)</td></tr>
+        <tr><td>₹9,00,001 – ₹12,00,000</td><td>15%</td><td>30% (above ₹10L)</td></tr>
+        <tr><td>₹12,00,001 – ₹15,00,000</td><td>20%</td><td>30%</td></tr>
+        <tr><td>Above ₹15,00,000</td><td>30%</td><td>30%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: Salary TDS – New Regime FY 2025-26</div>
+    <div class="example-body">
+      Employee: Mr. Arvind | Annual Gross Salary: ₹14,00,000<br>
+      <hr class="line-divider">
+      Gross Salary:                 ₹14,00,000<br>
+      Less: Standard Deduction:       (₹75,000)<br>
+      <span class="line-result">Net Taxable Salary:          ₹13,25,000</span><br>
+      <hr class="line-divider">
+      Up to ₹3,00,000:                    Nil<br>
+      ₹3,00,001 to ₹6,00,000 (₹3L × 5%):  ₹15,000<br>
+      ₹6,00,001 to ₹9,00,000 (₹3L × 10%): ₹30,000<br>
+      ₹9,00,001 to ₹12,00,000 (₹3L × 15%):₹45,000<br>
+      ₹12,00,001 to ₹13,25,000 (₹1.25L × 20%): ₹25,000<br>
+      Tax before cess:              ₹1,15,000<br>
+      Add: Cess @ 4%:                  ₹4,600<br>
+      <span class="line-tds">Total Annual TDS = ₹1,19,600</span><br>
+      <span class="line-result">Monthly TDS = ₹1,19,600 ÷ 12 = ₹9,967</span>
+    </div>
+  </div>
+
+  <div class="section-head">Journal Entry</div>
+  <div class="journal-box">
+    <div class="journal-title">Journal Entry – Monthly Salary TDS</div>
+    <table class="journal-table">
+      <tr><td>Salary A/c (Expense)&nbsp;&nbsp;&nbsp;&nbsp;Dr</td><td>14,00,000</td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;To Salary Payable A/c</td><td></td><td>12,80,400</td></tr>
+      <tr><td>&nbsp;&nbsp;To TDS Payable A/c (Govt)</td><td></td><td>1,19,600</td></tr>
+      <tr class="j-italic"><td>(Being salary for FY accrued, TDS deducted @avg rate u/s 192)</td><td></td><td></td></tr>
+    </table>
+  </div>
+
+  <div class="info-box box-tip">
+    <div class="box-title">✅ Employer Best Practices</div>
+    <ul>
+      <li>Obtain Form 12BB from employee (for old regime – investment declarations)</li>
+      <li>Honour employee's regime choice if communicated before April</li>
+      <li>Adjust under/over-deduction in subsequent months of the same FY</li>
+      <li>Add perquisites valued under Rule 3 before TDS computation</li>
+      <li>Multiple employers in same year: new employer should collect Form 12B showing prior salary and TDS</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-PF
+════════════════════════════════════════════════ -->
+<div id="ch-pf" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 192A</div>
+    <div class="ch-title">TDS on PF Withdrawal</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td>10% (with PAN) | 20% (no PAN via 206AA)</td></tr>
+        <tr><td>Threshold</td><td>₹50,000 (raised from ₹30,000 w.e.f. 01.06.2016)</td></tr>
+        <tr><td>Condition</td><td>Withdrawal before 5 years of continuous service</td></tr>
+        <tr><td>Return</td><td>26Q</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box box-tip">
+    <div class="box-title">✅ Exemptions – No TDS on PF Withdrawal if:</div>
+    <ul>
+      <li>Withdrawal is due to the employee's ill health</li>
+      <li>Business discontinued or causing of work by employer</li>
+      <li>Other reasons beyond the control of the employee</li>
+      <li>Total income of employee is below taxable limit (Form 15G/H applicable)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-CONTRACTOR
+════════════════════════════════════════════════ -->
+<div id="ch-contractor" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194C</div>
+    <div class="ch-title">TDS on Payments to Contractors</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate – Individual/HUF Contractor</td><td><strong>1%</strong></td></tr>
+        <tr><td>Rate – Others (Firm/Company)</td><td><strong>2%</strong></td></tr>
+        <tr><td>Single payment threshold</td><td>₹30,000</td></tr>
+        <tr><td>Aggregate threshold (FY)</td><td>₹1,00,000</td></tr>
+        <tr><td>Time of deduction</td><td>Credit or payment, whichever is earlier</td></tr>
+        <tr><td>Return</td><td>26Q</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The term <strong>'work'</strong> includes advertising, broadcasting, carriage of goods/passengers, catering, manufacturing/supply to buyer's specification, construction, repair, and maintenance.</p>
+
+  <div class="info-box box-gold">
+    <div class="box-title">📋 Transport Contractor Exemption</div>
+    <ul>
+      <li>No TDS if payee is a goods transport operator who furnishes PAN to the deductor</li>
+      <li>Deductor must report such payments in 26Q with PAN and amount</li>
+      <li>If PAN not furnished: TDS @20% u/s 206AA</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: 194C with GST Invoice</div>
+    <div class="example-body">
+      Civil contractor (firm): Work ₹5,00,000 + GST @18% = ₹90,000<br>
+      Total Invoice = ₹5,90,000 (GST separately shown)<br>
+      <hr class="line-divider">
+      TDS Base = ₹5,00,000 (GST excluded)<br>
+      Rate (Firm) = 2%<br>
+      <span class="line-tds">TDS = ₹5,00,000 × 2% = ₹10,000</span><br>
+      <span class="line-result">Net Payment = ₹5,90,000 – ₹10,000 = ₹5,80,000</span><br>
+      <hr class="line-divider">
+      If GST NOT separately shown: TDS = ₹5,90,000 × 2% = ₹11,800
+    </div>
+  </div>
+
+  <div class="section-head">Journal Entry</div>
+  <div class="journal-box">
+    <div class="journal-title">Journal Entry – Contractor Payment u/s 194C</div>
+    <table class="journal-table">
+      <tr><td>Construction Expense A/c&nbsp;&nbsp;Dr</td><td>5,00,000</td><td></td></tr>
+      <tr><td>GST Input A/c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Dr</td><td>90,000</td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;To Contractor A/c (Payable)</td><td></td><td>5,80,000</td></tr>
+      <tr><td>&nbsp;&nbsp;To TDS Payable A/c (Govt)</td><td></td><td>10,000</td></tr>
+      <tr class="j-italic"><td>(TDS u/s 194C @2% on base amount ex-GST)</td><td></td><td></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-PROFESSIONAL
+════════════════════════════════════════════════ -->
+<div id="ch-professional" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194J</div>
+    <div class="ch-title">TDS on Professional & Technical Fees</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nature of Payment</th><th>Rate</th><th>Threshold</th></tr></thead>
+      <tbody>
+        <tr><td>Fee for Technical Services (FTS)</td><td><strong>2%</strong></td><td>₹30,000</td></tr>
+        <tr><td>Royalty (film distribution)</td><td><strong>2%</strong></td><td>₹30,000</td></tr>
+        <tr><td>Fee for Professional Services</td><td><strong>10%</strong></td><td>₹30,000</td></tr>
+        <tr><td>Royalty (other than film)</td><td><strong>10%</strong></td><td>₹30,000</td></tr>
+        <tr><td>Director's remuneration (non-salary)</td><td><strong>10%</strong></td><td>NIL</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Professional services include legal, medical, engineering, architectural, accountancy, technical consultancy, interior decoration, and any other profession notified by CBDT.</p>
+
+  <div class="info-box box-orange">
+    <div class="box-title">⚡ 194C vs 194J – Critical Distinction</div>
+    <ul>
+      <li>Contract for 'supply of labour' or 'execution of work' → <strong>Section 194C (2%/1%)</strong></li>
+      <li>Contract requiring 'professional knowledge' or 'expertise' → <strong>Section 194J (10%/2%)</strong></li>
+      <li>IT maintenance: Generally 194J @2% (technical services)</li>
+      <li>Pure software supply: 194J @10% (royalty). Ensure proper classification!</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: Professional Fee TDS</div>
+    <div class="example-body">
+      Legal firm invoice: Professional fee ₹1,50,000 + GST @18% = ₹27,000<br>
+      Total Invoice = ₹1,77,000<br>
+      <hr class="line-divider">
+      TDS Base = ₹1,50,000 | Rate = 10% (Professional Service)<br>
+      <span class="line-tds">TDS = ₹1,50,000 × 10% = ₹15,000</span><br>
+      <span class="line-result">Net Payment = ₹1,77,000 – ₹15,000 = ₹1,62,000</span><br>
+      <hr class="line-divider">
+      If no PAN: TDS = ₹1,50,000 × 20% = ₹30,000
+    </div>
+  </div>
+
+  <div class="section-head">Reimbursements – TDS Treatment</div>
+  <div class="info-box box-tip">
+    <div class="box-title">✅ Pure Reimbursements – Generally No TDS</div>
+    <ul>
+      <li>Supported by third-party bills, incurred on behalf of payer, not part of contractual fee → No TDS (per CBDT Circular 715/1995)</li>
+      <li>Lump-sum 'reimbursement' clauses in agreements → Full amount subject to TDS</li>
+      <li>Always verify: Is it a genuine cost pass-through or bundled service charge?</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-COMMISSION
+════════════════════════════════════════════════ -->
+<div id="ch-commission" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194H</div>
+    <div class="ch-title">TDS on Commission & Brokerage</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td><strong>5%</strong></td></tr>
+        <tr><td>Threshold</td><td>₹15,000 per year</td></tr>
+        <tr><td>Scope</td><td>Commission or brokerage (except insurance commission, securities transactions)</td></tr>
+        <tr><td>Examples</td><td>Sourcing agents, distributor commissions, channel partner fees</td></tr>
+        <tr><td>Insurance Commission (194D)</td><td>5% (Individuals) / 10% (Others) – Threshold ₹15,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box box-orange">
+    <div class="box-title">⚡ Trade Discount vs Commission</div>
+    <ul>
+      <li>Trade discount to dealer who buys/sells on own account → <strong>NOT 194H</strong> (no agency relationship)</li>
+      <li>Commission to agent who books orders on behalf of principal → <strong>YES, 194H applies</strong></li>
+      <li>The economic substance of the arrangement determines applicability</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-RENT
+════════════════════════════════════════════════ -->
+<div id="ch-rent" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194I</div>
+    <div class="ch-title">TDS on Rent (Business Entities)</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Asset Rented</th><th>Rate</th><th>Annual Threshold</th></tr></thead>
+      <tbody>
+        <tr><td>Plant, Machinery, Equipment</td><td><strong>2%</strong></td><td>₹2,40,000</td></tr>
+        <tr><td>Land, Building, Furniture, Fittings</td><td><strong>10%</strong></td><td>₹2,40,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <div class="example-header">Example: Rent TDS Computation</div>
+    <div class="example-body">
+      Office rent: ₹30,000/month = ₹3,60,000/year (exceeds ₹2,40,000 threshold)<br>
+      Rate = 10%<br>
+      <span class="line-tds">Annual TDS = ₹3,60,000 × 10% = ₹36,000</span><br>
+      <span class="line-result">Monthly TDS = ₹3,000/month</span><br>
+      <hr class="line-divider">
+      Advance rent (12 months upfront): ₹6,00,000<br>
+      <span class="line-result">TDS = ₹6,00,000 × 10% = ₹60,000 (deducted at time of payment)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-PROPERTY
+════════════════════════════════════════════════ -->
+<div id="ch-property" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194IA</div>
+    <div class="ch-title">TDS on Purchase of Immovable Property</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td><strong>1%</strong></td></tr>
+        <tr><td>Threshold</td><td>₹50,00,000</td></tr>
+        <tr><td>TDS Base</td><td>Higher of actual consideration or Stamp Duty Value (SDV)</td></tr>
+        <tr><td>Form</td><td>26QB (within 30 days from month-end of deduction)</td></tr>
+        <tr><td>Certificate</td><td>Form 16B (download from TRACES)</td></tr>
+        <tr><td>Not Applicable</td><td>Agricultural land</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <div class="example-header">Example: 194IA with Stamp Duty Value</div>
+    <div class="example-body">
+      Sale Consideration: ₹75,00,000<br>
+      Stamp Duty Value (Circle Rate): ₹82,00,000<br>
+      TDS Base = Higher of both = ₹82,00,000<br>
+      <hr class="line-divider">
+      <span class="line-tds">TDS = ₹82,00,000 × 1% = ₹82,000</span><br>
+      <span class="line-result">Payment to Seller = ₹75,00,000 – ₹82,000 = ₹74,18,000</span>
+    </div>
+  </div>
+  <div class="section-head">Journal Entry</div>
+  <div class="journal-box">
+    <div class="journal-title">Journal Entry – Property Purchase u/s 194IA</div>
+    <table class="journal-table">
+      <tr><td>Immovable Property A/c&nbsp;&nbsp;Dr</td><td>75,00,000</td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;To Seller A/c (Payable)</td><td></td><td>74,18,000</td></tr>
+      <tr><td>&nbsp;&nbsp;To TDS Payable A/c (Govt)</td><td></td><td>82,000</td></tr>
+      <tr class="j-italic"><td>(TDS on SDV basis u/s 194IA @1%; via Form 26QB)</td><td></td><td></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-INDRENT
+════════════════════════════════════════════════ -->
+<div id="ch-indrent" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194IB</div>
+    <div class="ch-title">TDS on Rent by Individual / HUF</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td><strong>5%</strong> (deducted once: last month of tenancy or March)</td></tr>
+        <tr><td>Threshold</td><td>₹50,000 per month</td></tr>
+        <tr><td>TAN Requirement</td><td><strong>Not required</strong> – PAN of tenant is sufficient</td></tr>
+        <tr><td>Form</td><td>26QC (within 30 days from month-end)</td></tr>
+        <tr><td>Certificate</td><td>Form 16C</td></tr>
+        <tr><td>If no PAN of landlord</td><td>TDS @20% (206AA)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <div class="example-header">Example: 194IB – Individual Tenant</div>
+    <div class="example-body">
+      Monthly rent: ₹60,000 (exceeds ₹50,000 threshold)<br>
+      Tenancy: April 2025 – March 2026 (12 months)<br>
+      Annual Rent = ₹7,20,000<br>
+      <hr class="line-divider">
+      TDS deducted ONCE (in March 2026):<br>
+      <span class="line-tds">TDS = ₹7,20,000 × 5% = ₹36,000</span><br>
+      <span class="line-result">March rent to landlord = ₹60,000 – ₹36,000 = ₹24,000</span><br>
+      Deposit via 26QC by 30 April 2026.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-INTEREST
+════════════════════════════════════════════════ -->
+<div id="ch-interest" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194A</div>
+    <div class="ch-title">TDS on Interest Payments</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Payer</th><th>Threshold</th><th>Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Banks / Co-op Banks / Post Office (Senior Citizens ≥60)</td><td>₹50,000/year</td><td>10%</td></tr>
+        <tr><td>Banks / Co-op Banks / Post Office (Others)</td><td>₹40,000/year</td><td>10%</td></tr>
+        <tr><td>Others (Companies, HUF, Firms)</td><td>₹5,000/year</td><td>10%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box box-tip">
+    <div class="box-title">✅ 194A Exemptions</div>
+    <ul>
+      <li>Interest paid by a firm to its partners</li>
+      <li>Interest on compensation from Motor Accidents Claims Tribunal (up to ₹50,000 p.a.)</li>
+      <li>Interest from NRE/FCNR deposits (exempt under Section 10(4))</li>
+      <li>Interest from savings accounts (partially exempt under 80TTA/80TTB)</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-DIVIDEND
+════════════════════════════════════════════════ -->
+<div id="ch-dividend" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194</div>
+    <div class="ch-title">TDS on Dividends</div>
+  </div>
+  <p>Post abolition of Dividend Distribution Tax (DDT) from AY 2021-22, dividends are taxable in the hands of shareholders. Companies and mutual funds must deduct TDS.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td><strong>10%</strong></td></tr>
+        <tr><td>Threshold – Resident Individuals</td><td>₹5,000 per year per shareholder</td></tr>
+        <tr><td>Threshold – Companies, Firms</td><td>No threshold – TDS from first rupee</td></tr>
+        <tr><td>Return</td><td>26Q</td></tr>
+        <tr><td>NRI Shareholders</td><td>20% + surcharge + cess (or DTAA rate if lower)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-ECOMM
+════════════════════════════════════════════════ -->
+<div id="ch-ecomm" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194O</div>
+    <div class="ch-title">TDS by E-Commerce Operators</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Who Deducts</td><td>E-commerce operator (Flipkart, Amazon, Meesho, Zomato etc.)</td></tr>
+        <tr><td>Rate</td><td><strong>1%</strong></td></tr>
+        <tr><td>Threshold</td><td>₹5,00,000 (for resident individual/HUF sellers)</td></tr>
+        <tr><td>Others (Companies, Firms)</td><td>No threshold – TDS from first rupee</td></tr>
+        <tr><td>TDS Base</td><td>Gross sales/services facilitated (not net of commission)</td></tr>
+        <tr><td>Return</td><td>26Q</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <div class="example-header">Example: E-Commerce Seller 194O</div>
+    <div class="example-body">
+      Ms. Priya sells on Flipkart | Total Sales = ₹12,00,000<br>
+      Flipkart commission @10% = ₹1,20,000<br>
+      <hr class="line-divider">
+      TDS Base = Gross Sales = ₹12,00,000 (NOT net of commission)<br>
+      <span class="line-tds">TDS u/s 194O = ₹12,00,000 × 1% = ₹12,000</span><br>
+      Flipkart deducts ₹12,000 before remitting to Ms. Priya.<br>
+      <hr class="line-divider">
+      Note: If 194O TDS already deducted, no separate TDS u/s 194H on commission.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-GOODS
+════════════════════════════════════════════════ -->
+<div id="ch-goods" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194Q</div>
+    <div class="ch-title">TDS on Purchase of Goods</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Who Deducts</td><td>Buyer whose previous year turnover exceeds ₹10 crore</td></tr>
+        <tr><td>Rate</td><td><strong>0.1%</strong></td></tr>
+        <tr><td>Threshold</td><td>₹50,00,000 per seller in a FY (TDS on amount exceeding ₹50L)</td></tr>
+        <tr><td>Priority Rule</td><td>194Q overrides TCS u/s 206C(1H) if buyer is eligible</td></tr>
+        <tr><td>Return</td><td>26Q</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <div class="example-header">Example: 194Q vs TCS 206C(1H)</div>
+    <div class="example-body">
+      ABC Ltd (turnover ₹150Cr) buys goods ₹80,00,000 from XYZ Ltd (turnover ₹120Cr)<br>
+      Both 194Q and 206C(1H) potentially applicable.<br>
+      <hr class="line-divider">
+      Rule: 194Q takes precedence since buyer is eligible.<br>
+      <span class="line-tds">TDS u/s 194Q = (₹80L – ₹50L) × 0.1% = ₹30L × 0.1% = ₹3,000</span><br>
+      XYZ Ltd does NOT collect TCS u/s 206C(1H).
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-PERQ
+════════════════════════════════════════════════ -->
+<div id="ch-perq" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194R</div>
+    <div class="ch-title">TDS on Benefits & Perquisites</div>
+  </div>
+  <p>Section 194R (w.e.f. 01.07.2022) requires TDS on any benefit or perquisite provided to a resident arising from a business or profession.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td><strong>10%</strong></td></tr>
+        <tr><td>Threshold</td><td>₹20,000 per recipient per year</td></tr>
+        <tr><td>Covers</td><td>Gifts, foreign trips, free products, incentives, samples</td></tr>
+        <tr><td>Valuation</td><td>Fair market value on date of provision</td></tr>
+        <tr><td>Return</td><td>26Q</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="example-box">
+    <div class="example-header">Example: 194R – Pharma to Doctor</div>
+    <div class="example-body">
+      Pharma company gives doctor: Samples ₹25,000 + Conference trip ₹1,20,000<br>
+      Total benefit = ₹1,45,000 (exceeds ₹20,000 threshold)<br>
+      <hr class="line-divider">
+      <span class="line-tds">TDS u/s 194R = ₹1,45,000 × 10% = ₹14,500</span><br>
+      Benefit in kind: Pharma must ensure tax is paid before providing benefit,<br>
+      or gross up and deduct from any cash payments to doctor.
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-VDA
+════════════════════════════════════════════════ -->
+<div id="ch-vda" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194S</div>
+    <div class="ch-title">TDS on Virtual Digital Assets (VDA / Crypto)</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Parameter</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Rate</td><td><strong>1%</strong></td></tr>
+        <tr><td>Threshold – Specified Persons</td><td>₹50,000 (Individual/HUF without business income, or small turnover)</td></tr>
+        <tr><td>Threshold – Others</td><td>₹10,000</td></tr>
+        <tr><td>Return</td><td>26QE (quarterly)</td></tr>
+        <tr><td>Exchange Mechanism</td><td>Exchange/broker handles TDS via designated mechanism</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ 194S does NOT offset 30% Tax on VDA Gains</div>
+    <ul>
+      <li>TDS u/s 194S is a withholding tax; the actual tax on VDA gains is 30% u/s 115BBH</li>
+      <li>TDS is a credit against final tax liability, not the tax itself</li>
+      <li>No deduction for expenses (except cost of acquisition) under 115BBH</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-CASH
+════════════════════════════════════════════════ -->
+<div id="ch-cash" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 194N</div>
+    <div class="ch-title">TDS on Cash Withdrawals</div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Scenario</th><th>Threshold</th><th>Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Person filed ITR in last 3 years</td><td>Above ₹1 crore</td><td>2% on excess</td></tr>
+        <tr><td>Non-filer (last 3 years) – Tier 1</td><td>Above ₹20 lakh to ₹1 crore</td><td>2%</td></tr>
+        <tr><td>Non-filer (last 3 years) – Tier 2</td><td>Above ₹1 crore</td><td>5%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="info-box box-tip">
+    <div class="box-title">✅ 194N Exemptions</div>
+    <ul>
+      <li>Government entities, banks, NBFCs</li>
+      <li>Business correspondents of banks</li>
+      <li>White-label ATM operators</li>
+      <li>Threshold is cumulative across all accounts with the same bank</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-NRI
+════════════════════════════════════════════════ -->
+<div id="ch-nri" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Section 195</div>
+    <div class="ch-title">TDS on Payments to Non-Residents</div>
+  </div>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ Section 195 – Key Points</div>
+    <ul>
+      <li>No threshold – TDS on first rupee if income is chargeable to tax in India</li>
+      <li>Rate: Per Finance Act OR DTAA rates, whichever is beneficial to deductee</li>
+      <li>Return: Form 27Q (quarterly)</li>
+      <li>NR must provide Tax Residency Certificate (TRC) + Form 10F for DTAA benefit</li>
+    </ul>
+  </div>
+
+  <div class="section-head">Form 15CA and 15CB – Mandatory for NR Remittances</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Form</th><th>Purpose</th><th>When Required</th></tr></thead>
+      <tbody>
+        <tr><td><strong>15CA – Part A</strong></td><td>Remittance up to ₹5L per transaction</td><td>Before remittance</td></tr>
+        <tr><td><strong>15CA – Part B</strong></td><td>AO order under 195(2)/197</td><td>Before remittance</td></tr>
+        <tr><td><strong>15CA – Part C</strong></td><td>Remittance >₹5L; CA certificate obtained</td><td>After 15CB, before remittance</td></tr>
+        <tr><td><strong>15CA – Part D</strong></td><td>Remittances not chargeable to tax (Rule 37BB)</td><td>Before remittance</td></tr>
+        <tr><td><strong>15CB</strong></td><td>CA certificate certifying TDS rate, DTAA benefit</td><td>Before Part C filing</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">Common DTAA Rates (India-Singapore Example)</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nature</th><th>Domestic Rate</th><th>DTAA Rate</th></tr></thead>
+      <tbody>
+        <tr><td>Royalty</td><td>10%</td><td>10% (Article 12)</td></tr>
+        <tr><td>Technical Services (FTS)</td><td>2%</td><td>Per DTAA</td></tr>
+        <tr><td>Interest</td><td>20%</td><td>10–15%</td></tr>
+        <tr><td>Dividend</td><td>20%</td><td>10–15%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: NRI Royalty Payment u/s 195</div>
+    <div class="example-body">
+      Indian company pays ₹50,00,000 to US software company for licence (royalty)<br>
+      Domestic rate: 10% | India-USA DTAA: 15% | Apply lower = 10%<br>
+      Surcharge (NR Co., income >₹1Cr): 2% | Cess: 4%<br>
+      <hr class="line-divider">
+      Effective Rate = 10% × 1.02 × 1.04 ≈ 10.608%<br>
+      <span class="line-tds">TDS = ₹50,00,000 × 10.608% = ₹5,30,400</span><br>
+      <span class="line-result">Net payment to US company = ₹44,69,600</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-PENALTIES
+════════════════════════════════════════════════ -->
+<div id="ch-penalties" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Compliance</div>
+    <div class="ch-title">Penalties, Interest & Disallowance</div>
+  </div>
+
+  <div class="section-head">Section 201(1A) – Interest for Default</div>
+  <div class="penalty-grid">
+    <div class="penalty-card p-orange">
+      <div class="p-section">Section 201(1A)</div>
+      <div class="p-title">Late Deduction</div>
+      <div class="p-rate">1% / month</div>
+      <div class="p-note">From date tax was deductible to date of actual deduction</div>
+    </div>
+    <div class="penalty-card p-red">
+      <div class="p-section">Section 201(1A)</div>
+      <div class="p-title">Late Deposit (after deduction)</div>
+      <div class="p-rate">1.5% / month</div>
+      <div class="p-note">From date of deduction to date of actual deposit</div>
+    </div>
+    <div class="penalty-card p-navy">
+      <div class="p-section">Section 234E</div>
+      <div class="p-title">Late Return Filing</div>
+      <div class="p-rate">₹200 / day</div>
+      <div class="p-note">Maximum = TDS amount. Mandatory, cannot be waived.</div>
+    </div>
+    <div class="penalty-card p-red">
+      <div class="p-section">Section 271C</div>
+      <div class="p-title">Failure to Deduct TDS</div>
+      <div class="p-rate">= TDS amount</div>
+      <div class="p-note">Penalty equal to TDS not deducted. Levied by JCIT.</div>
+    </div>
+    <div class="penalty-card p-orange">
+      <div class="p-section">Section 272A(2)</div>
+      <div class="p-title">Failure to Issue Certificate</div>
+      <div class="p-rate">₹100 / day</div>
+      <div class="p-note">Max = TDS amount. For non-issuance of Form 16/16A.</div>
+    </div>
+    <div class="penalty-card p-navy">
+      <div class="p-section">Section 272BB</div>
+      <div class="p-title">Wrong TAN Quoted</div>
+      <div class="p-rate">₹10,000</div>
+      <div class="p-note">Fixed penalty for quoting incorrect TAN.</div>
+    </div>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: Section 201(1A) Interest Computation</div>
+    <div class="example-body">
+      TDS deducted: 15 July 2025 = ₹50,000<br>
+      Due date for deposit: 7 August 2025<br>
+      Actual deposit: 20 September 2025 (parts of Aug + Sep = 2 months)<br>
+      <hr class="line-divider">
+      <span class="line-tds">Interest = ₹50,000 × 1.5% × 2 months = ₹1,500</span>
+    </div>
+  </div>
+
+  <div class="section-head">Section 40(a)(ia) – Expense Disallowance</div>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ 30% of Expense Disallowed if TDS Not Deducted/Deposited</div>
+    <ul>
+      <li>If TDS not deducted or deposited: 30% of such expenditure is added back to taxable income</li>
+      <li>Applies under Section 40(a)(ia) for business expenditure</li>
+      <li>If TDS deposited in subsequent year before return filing: disallowance reversed that year</li>
+    </ul>
+  </div>
+
+  <div class="example-box">
+    <div class="example-header">Example: Section 40(a)(ia) Disallowance</div>
+    <div class="example-body">
+      Contractor fees ₹20,00,000 paid without TDS u/s 194C.<br>
+      TDS should have been: ₹20,00,000 × 2% = ₹40,000<br>
+      <hr class="line-divider">
+      Disallowance u/s 40(a)(ia) = 30% × ₹20,00,000 = ₹6,00,000<br>
+      Additional Tax (@ 30% corporate rate) = ₹1,80,000<br>
+      <span class="line-tds">PLUS: TDS demand ₹40,000 + Interest + Penalty ₹40,000</span><br>
+      <span class="line-result">Total Cost of Non-Compliance >> ₹40,000 original TDS</span>
+    </div>
+  </div>
+
+  <div class="section-head">Section 276B – Criminal Prosecution</div>
+  <div class="info-box box-warn">
+    <div class="box-title">⚠️ Rigorous Imprisonment 3 Months to 7 Years + Fine</div>
+    <ul>
+      <li>Section 276B: Failure to deposit TDS to Government after deduction</li>
+      <li>Section 276BB: Failure to deposit TCS</li>
+      <li>Invoked in serious cases of repeated default or large amounts</li>
+      <li>Compounding is available on application</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-CALCULATOR
+════════════════════════════════════════════════ -->
+<div id="ch-calculator" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Tool</div>
+    <div class="ch-title">Interactive TDS Calculator</div>
+  </div>
+
+  <div class="calc-container">
+    <div class="calc-title">🧮 TDS Computation Calculator</div>
+    <div class="calc-grid">
+      <div class="form-group">
+        <label>Section / Nature of Payment</label>
+        <select id="calc-section" onchange="updateRate()">
+          <option value="194C-1">194C – Contractor (Individual/HUF) – 1%</option>
+          <option value="194C-2">194C – Contractor (Firm/Company) – 2%</option>
+          <option value="194J-10">194J – Professional Fee – 10%</option>
+          <option value="194J-2">194J – Technical Services (FTS) – 2%</option>
+          <option value="194H">194H – Commission / Brokerage – 5%</option>
+          <option value="194I-10">194I – Rent (Land/Building) – 10%</option>
+          <option value="194I-2">194I – Rent (P&M/Equipment) – 2%</option>
+          <option value="194IA">194IA – Property Purchase – 1%</option>
+          <option value="194IB">194IB – Rent by Individual – 5%</option>
+          <option value="194A">194A – Interest – 10%</option>
+          <option value="194">194 – Dividend – 10%</option>
+          <option value="194O">194O – E-Commerce – 1%</option>
+          <option value="194Q">194Q – Goods Purchase – 0.1%</option>
+          <option value="194R">194R – Benefits/Perquisites – 10%</option>
+          <option value="194S">194S – VDA / Crypto – 1%</option>
+          <option value="194N-2">194N – Cash Withdrawal (ITR filer) – 2%</option>
+          <option value="194N-5">194N – Cash Withdrawal (Non-filer) – 5%</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Applicable TDS Rate (%)</label>
+        <input type="number" id="calc-rate" value="1" step="0.1" min="0" max="100">
+      </div>
+      <div class="form-group">
+        <label>Invoice Amount (₹)</label>
+        <input type="number" id="calc-invoice" placeholder="e.g. 500000">
+      </div>
+      <div class="form-group">
+        <label>GST Amount (₹) – if separately shown</label>
+        <input type="number" id="calc-gst" placeholder="e.g. 90000 or 0">
+      </div>
+      <div class="form-group">
+        <label>Payee Type</label>
+        <select id="calc-pan">
+          <option value="pan">PAN Furnished</option>
+          <option value="nopan">No PAN (206AA – 20% or applicable rate)</option>
+          <option value="206ab">Non-filer (206AB – 2× rate or 5%)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Annual Aggregate so far (₹)</label>
+        <input type="number" id="calc-aggregate" placeholder="For threshold check">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calculateTDS()">Calculate TDS →</button>
+    <div class="calc-result" id="calc-result">
+      <div class="result-row"><span class="result-label">Invoice Amount</span><span class="result-val" id="r-invoice"></span></div>
+      <div class="result-row"><span class="result-label">Less: GST (if separate)</span><span class="result-val" id="r-gst"></span></div>
+      <div class="result-row"><span class="result-label">TDS Base Amount</span><span class="result-val" id="r-base"></span></div>
+      <div class="result-row"><span class="result-label">Effective TDS Rate</span><span class="result-val" id="r-rate"></span></div>
+      <div class="result-row result-total"><span class="result-label">TDS to Deduct</span><span class="result-val" id="r-tds"></span></div>
+      <div class="result-row"><span class="result-label">Net Payment to Payee</span><span class="result-val" id="r-net"></span></div>
+      <div class="result-row" id="r-thresh-row"><span class="result-label" id="r-thresh-label"></span><span class="result-val" id="r-thresh"></span></div>
+    </div>
+  </div>
+
+  <div class="calc-container">
+    <div class="calc-title">⏰ Section 201(1A) Interest Calculator</div>
+    <div class="calc-grid">
+      <div class="form-group">
+        <label>TDS Amount (₹)</label>
+        <input type="number" id="int-tds" placeholder="e.g. 50000">
+      </div>
+      <div class="form-group">
+        <label>Default Type</label>
+        <select id="int-type">
+          <option value="1">Late Deduction – 1% / month</option>
+          <option value="1.5">Late Deposit – 1.5% / month</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Start Date (deduction due / deduction date)</label>
+        <input type="date" id="int-start">
+      </div>
+      <div class="form-group">
+        <label>End Date (actual deduction / deposit date)</label>
+        <input type="date" id="int-end">
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calculateInterest()">Calculate Interest →</button>
+    <div class="calc-result" id="int-result">
+      <div class="result-row"><span class="result-label">TDS Amount</span><span class="result-val" id="i-tds"></span></div>
+      <div class="result-row"><span class="result-label">Months of Default</span><span class="result-val" id="i-months"></span></div>
+      <div class="result-row"><span class="result-label">Rate per Month</span><span class="result-val" id="i-rate"></span></div>
+      <div class="result-row result-total"><span class="result-label">Interest u/s 201(1A)</span><span class="result-val" id="i-interest"></span></div>
+      <div class="result-row"><span class="result-label">Total Payable (TDS + Interest)</span><span class="result-val" id="i-total"></span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-RECKONER
+════════════════════════════════════════════════ -->
+<div id="ch-reckoner" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Quick Reference</div>
+    <div class="ch-title">TDS Rate Reckoner – FY 2025-26</div>
+  </div>
+  <p>All rates for resident payees unless stated. Add surcharge + cess for NR and company payments.</p>
+  <div id="rate-reckoner-grid" class="rate-grid"></div>
+
+  <div class="section-head">Surcharge & Cess Guide</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Category</th><th>Surcharge</th><th>Cess</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Resident Individual/HUF</td><td>Nil (for non-salary TDS)</td><td>4%</td><td>10% base → 10.4% effective</td></tr>
+        <tr><td>Domestic Company</td><td>7% (if income >₹1Cr)</td><td>4%</td><td>Compute per case</td></tr>
+        <tr><td>Foreign Company / NR Co.</td><td>2% (>₹1Cr) / 5% (>₹10Cr)</td><td>4%</td><td>Per income level</td></tr>
+        <tr><td>NRI Individual</td><td>10% (>₹50L) / 15% (>₹1Cr)</td><td>4%</td><td>Per income level</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-CALENDAR
+════════════════════════════════════════════════ -->
+<div id="ch-calendar" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Annual Planner</div>
+    <div class="ch-title">TDS Compliance Calendar – FY 2025-26</div>
+  </div>
+  <div class="calendar-grid" id="compliance-calendar"></div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CH-FAQ
+════════════════════════════════════════════════ -->
+<div id="ch-faq" class="chapter">
+  <div class="chapter-header">
+    <div class="ch-kicker">Help</div>
+    <div class="ch-title">Frequently Asked Questions</div>
+  </div>
+  <div id="faq-container"></div>
+</div>
+
+</div><!-- /content-area -->
+</main>
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── NAVIGATION ────────────────────────────────────────────────
+function showChapter(id) {
+  document.querySelectorAll('.chapter').forEach(c => c.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const map = {
+    'ch-intro':'Overview & Basics','ch-compliance':'Due Dates','ch-salary':'Salary',
+    'ch-pf':'PF','ch-contractor':'Contractor','ch-professional':'Professional',
+    'ch-commission':'Commission','ch-rent':'Rent','ch-property':'Property',
+    'ch-indrent':'Rent (Indiv)','ch-interest':'Interest','ch-dividend':'Dividend',
+    'ch-ecomm':'E-Commerce','ch-goods':'Goods','ch-perq':'Benefits',
+    'ch-vda':'VDA','ch-cash':'Cash','ch-nri':'NRI','ch-penalties':'Penalties',
+    'ch-calculator':'Calculator','ch-reckoner':'Reckoner','ch-calendar':'Calendar','ch-faq':'FAQ'
+  };
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if(n.textContent.trim().startsWith(map[id]||'ZZZZZ') || n.getAttribute('onclick') === `showChapter('${id}')`) {
+      n.classList.add('active');
+    }
+  });
+  document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+  if(window.innerWidth <= 900) closeSidebar();
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ── PROGRESS BAR ──────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const el = document.getElementById('main');
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('read-progress').style.transform = `scaleX(${h > 0 ? window.scrollY/h : 0})`;
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// ── SEARCH ────────────────────────────────────────────────────
+const searchMap = [
+  {id:'ch-intro',terms:'tds basics concept tan pan challan grossing up 206aa 206ab 197 lower deduction threshold'},
+  {id:'ch-compliance',terms:'due dates 24q 26q 27q 234e return form 16 26as ais traces correction challan deposit'},
+  {id:'ch-salary',terms:'192 salary employer employee slab rate new regime old regime 87a standard deduction form 16 12bb'},
+  {id:'ch-pf',terms:'192a pf provident fund withdrawal 5 year'},
+  {id:'ch-contractor',terms:'194c contractor work advertising transport gst reimbursement'},
+  {id:'ch-professional',terms:'194j professional technical fee royalty legal medical ca architect'},
+  {id:'ch-commission',terms:'194h commission brokerage agent distributor channel 194d insurance'},
+  {id:'ch-rent',terms:'194i rent land building machinery equipment'},
+  {id:'ch-property',terms:'194ia property immovable purchase stamp duty sdv 26qb form 16b'},
+  {id:'ch-indrent',terms:'194ib rent individual huf tenant 26qc form 16c'},
+  {id:'ch-interest',terms:'194a interest bank fd fixed deposit 15g 15h'},
+  {id:'ch-dividend',terms:'194 dividend ddt shareholder mutual fund'},
+  {id:'ch-ecomm',terms:'194o ecommerce flipkart amazon meesho online seller platform'},
+  {id:'ch-goods',terms:'194q goods purchase buyer turnover 10 crore 206c tcs'},
+  {id:'ch-perq',terms:'194r benefit perquisite gift trip sample pharma doctor'},
+  {id:'ch-vda',terms:'194s vda crypto bitcoin virtual digital asset 115bbh'},
+  {id:'ch-cash',terms:'194n cash withdrawal bank atm non-filer'},
+  {id:'ch-nri',terms:'195 nri non resident dtaa 15ca 15cb trc form 10f royalty withholding'},
+  {id:'ch-penalties',terms:'201 penalty interest disallowance 40a ia 271c 276b prosecution 234e 272bb late'},
+  {id:'ch-calculator',terms:'calculator compute tds interest 201'},
+  {id:'ch-reckoner',terms:'rate reckoner chart all sections quick reference surcharge cess'},
+  {id:'ch-calendar',terms:'calendar monthly annual compliance deadline'},
+  {id:'ch-faq',terms:'faq questions answers tips best practice'},
+];
+
+function handleSearch(v) {
+  const q = v.toLowerCase().trim();
+  const nav = document.getElementById('sidebar-nav');
+  if (!q) { nav.querySelectorAll('.nav-item').forEach(n => n.style.display = ''); nav.querySelectorAll('.nav-section-label').forEach(l => l.style.display = ''); return; }
+  const matched = new Set(searchMap.filter(m => m.terms.includes(q)).map(m => m.id));
+  nav.querySelectorAll('.nav-item').forEach(n => {
+    const ch = (n.getAttribute('onclick')||'').match(/'(ch-[^']+)'/);
+    n.style.display = (!ch || matched.has(ch[1])) ? '' : 'none';
+  });
+  nav.querySelectorAll('.nav-section-label').forEach(l => l.style.display = '');
+}
+
+// ── TDS CALCULATOR ────────────────────────────────────────────
+const thresholds = {
+  '194C-1':30000,'194C-2':30000,'194J-10':30000,'194J-2':30000,
+  '194H':15000,'194I-10':240000,'194I-2':240000,'194IA':5000000,
+  '194IB':50000,'194A':5000,'194':5000,'194O':500000,
+  '194Q':5000000,'194R':20000,'194S':10000,'194N-2':10000000,'194N-5':2000000
+};
+const rateMap = {
+  '194C-1':1,'194C-2':2,'194J-10':10,'194J-2':2,'194H':5,
+  '194I-10':10,'194I-2':2,'194IA':1,'194IB':5,'194A':10,
+  '194':10,'194O':1,'194Q':0.1,'194R':10,'194S':1,'194N-2':2,'194N-5':5
+};
+
+function updateRate() {
+  const sec = document.getElementById('calc-section').value;
+  document.getElementById('calc-rate').value = rateMap[sec] || 1;
+}
+
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+function calculateTDS() {
+  const sec = document.getElementById('calc-section').value;
+  const invoice = parseFloat(document.getElementById('calc-invoice').value) || 0;
+  const gst = parseFloat(document.getElementById('calc-gst').value) || 0;
+  const panStatus = document.getElementById('calc-pan').value;
+  const aggregate = parseFloat(document.getElementById('calc-aggregate').value) || 0;
+  let rate = parseFloat(document.getElementById('calc-rate').value) || 0;
+
+  if (panStatus === 'nopan') rate = Math.max(rate, 20);
+  else if (panStatus === '206ab') rate = Math.max(rate * 2, 5);
+
+  const base = Math.max(0, invoice - gst);
+  const tds = base * rate / 100;
+  const net = invoice - tds;
+  const thresh = thresholds[sec] || 0;
+  const aggAfter = aggregate + invoice;
+
+  document.getElementById('r-invoice').textContent = fmt(invoice);
+  document.getElementById('r-gst').textContent = gst > 0 ? `(${fmt(gst)})` : '—';
+  document.getElementById('r-base').textContent = fmt(base);
+  document.getElementById('r-rate').textContent = rate + '%' + (panStatus !== 'pan' ? ' (higher rate applied)' : '');
+  document.getElementById('r-tds').textContent = fmt(tds);
+  document.getElementById('r-net').textContent = fmt(net);
+
+  const threshRow = document.getElementById('r-thresh-row');
+  if (thresh > 0) {
+    document.getElementById('r-thresh-label').textContent = `Threshold: ${fmt(thresh)} | Aggregate after: ${fmt(aggAfter)}`;
+    document.getElementById('r-thresh').textContent = aggAfter >= thresh ? '✅ TDS Applicable' : '⚠️ Below Threshold';
+    threshRow.style.display = 'flex';
+  } else { threshRow.style.display = 'none'; }
+
+  document.getElementById('calc-result').classList.add('show');
+}
+
+function calculateInterest() {
+  const tds = parseFloat(document.getElementById('int-tds').value) || 0;
+  const rate = parseFloat(document.getElementById('int-type').value);
+  const start = new Date(document.getElementById('int-start').value);
+  const end = new Date(document.getElementById('int-end').value);
+  if (!tds || isNaN(start) || isNaN(end)) return;
+
+  const msPerMonth = 1000 * 60 * 60 * 24 * 30.44;
+  const diffMs = end - start;
+  const months = Math.ceil(diffMs / msPerMonth);
+  const interest = tds * (rate / 100) * months;
+
+  document.getElementById('i-tds').textContent = fmt(tds);
+  document.getElementById('i-months').textContent = months + ' month(s)';
+  document.getElementById('i-rate').textContent = rate + '% per month';
+  document.getElementById('i-interest').textContent = fmt(interest);
+  document.getElementById('i-total').textContent = fmt(tds + interest);
+  document.getElementById('int-result').classList.add('show');
+}
+
+// ── RATE RECKONER ─────────────────────────────────────────────
+const rateData = [
+  {sec:'192', nature:'Salary', rate:'Slab', thresh:'Basic exemption limit'},
+  {sec:'192A', nature:'PF Withdrawal', rate:'10%', thresh:'₹50,000'},
+  {sec:'193', nature:'Interest on Securities', rate:'10%', thresh:'₹10,000'},
+  {sec:'194', nature:'Dividends', rate:'10%', thresh:'₹5,000'},
+  {sec:'194A', nature:'Interest (Banks)', rate:'10%', thresh:'₹40,000 / ₹50,000*'},
+  {sec:'194B', nature:'Lottery / Games', rate:'30%', thresh:'₹10,000'},
+  {sec:'194C(1)', nature:'Contractor (Indiv/HUF)', rate:'1%', thresh:'₹30,000 / ₹1L agg'},
+  {sec:'194C(2)', nature:'Contractor (Others)', rate:'2%', thresh:'₹30,000 / ₹1L agg'},
+  {sec:'194D', nature:'Insurance Commission', rate:'5–10%', thresh:'₹15,000'},
+  {sec:'194H', nature:'Commission/Brokerage', rate:'5%', thresh:'₹15,000'},
+  {sec:'194I(a)', nature:'Rent – P&M', rate:'2%', thresh:'₹2,40,000'},
+  {sec:'194I(b)', nature:'Rent – Land/Building', rate:'10%', thresh:'₹2,40,000'},
+  {sec:'194IA', nature:'Property Purchase', rate:'1%', thresh:'₹50,00,000'},
+  {sec:'194IB', nature:'Rent by Indiv/HUF', rate:'5%', thresh:'₹50,000/mo'},
+  {sec:'194J(a)', nature:'Technical Services', rate:'2%', thresh:'₹30,000'},
+  {sec:'194J(b)', nature:'Professional Fee', rate:'10%', thresh:'₹30,000'},
+  {sec:'194K', nature:'Mutual Fund Income', rate:'10%', thresh:'₹5,000'},
+  {sec:'194M', nature:'Indiv/HUF (194C/H/J)', rate:'5%', thresh:'₹50,00,000'},
+  {sec:'194N', nature:'Cash Withdrawals', rate:'2–5%', thresh:'₹20L / ₹1Cr'},
+  {sec:'194O', nature:'E-Commerce Sales', rate:'1%', thresh:'₹5,00,000'},
+  {sec:'194Q', nature:'Goods Purchase', rate:'0.1%', thresh:'₹50,00,000'},
+  {sec:'194R', nature:'Benefits / Perquisites', rate:'10%', thresh:'₹20,000'},
+  {sec:'194S', nature:'VDA / Crypto', rate:'1%', thresh:'₹10,000 / ₹50,000'},
+  {sec:'195', nature:'NRI Payments', rate:'Per DTAA/Act', thresh:'No threshold'},
+];
+
+function buildReckoner() {
+  const grid = document.getElementById('rate-reckoner-grid');
+  if (!grid || grid.children.length) return;
+  rateData.forEach(d => {
+    grid.innerHTML += `<div class="rate-card">
+      <div class="rc-section">§ ${d.sec}</div>
+      <div class="rc-nature">${d.nature}</div>
+      <div class="rc-meta">
+        <div class="rc-rate">${d.rate}</div>
+        <div class="rc-thresh"><strong>${d.thresh}</strong>Threshold</div>
+      </div>
+    </div>`;
+  });
+}
+
+// ── COMPLIANCE CALENDAR ───────────────────────────────────────
+const calData = [
+  {month:'April 2025', events:[
+    {date:'07 Apr', desc:'Deposit March TDS (extended to 30 Apr for non-govt)'},
+    {date:'30 Apr', desc:'Deposit March TDS (non-govt) | 26QB/26QC for March'},
+  ]},
+  {month:'May 2025', events:[
+    {date:'07 May', desc:'Deposit April TDS'},
+    {date:'15 May', desc:'Issue Form 16A for Q4 (Govt deductors: file Q4 return)'},
+  ]},
+  {month:'June 2025', events:[
+    {date:'07 Jun', desc:'Deposit May TDS'},
+    {date:'15 Jun', desc:'Issue Form 16 (Salary) to all employees'},
+  ]},
+  {month:'July 2025', events:[
+    {date:'07 Jul', desc:'Deposit June TDS'},
+    {date:'31 Jul', desc:'File Q1 returns (24Q / 26Q / 27Q)'},
+  ]},
+  {month:'August 2025', events:[
+    {date:'07 Aug', desc:'Deposit July TDS'},
+    {date:'15 Aug', desc:'Issue Form 16A for Q1'},
+    {date:'Aug', desc:'Review & renew 197 lower deduction certificates'},
+  ]},
+  {month:'September 2025', events:[
+    {date:'07 Sep', desc:'Deposit August TDS'},
+    {date:'Sep', desc:'206AB bulk PAN compliance check on TRACES'},
+  ]},
+  {month:'October 2025', events:[
+    {date:'07 Oct', desc:'Deposit September TDS'},
+    {date:'31 Oct', desc:'File Q2 returns (24Q / 26Q / 27Q)'},
+  ]},
+  {month:'November 2025', events:[
+    {date:'07 Nov', desc:'Deposit October TDS'},
+    {date:'15 Nov', desc:'Issue Form 16A for Q2'},
+  ]},
+  {month:'December 2025', events:[
+    {date:'07 Dec', desc:'Deposit November TDS'},
+    {date:'Dec', desc:'Mid-year salary TDS review; update investment proofs'},
+  ]},
+  {month:'January 2026', events:[
+    {date:'07 Jan', desc:'Deposit December TDS'},
+    {date:'31 Jan', desc:'File Q3 returns (24Q / 26Q / 27Q)'},
+  ]},
+  {month:'February 2026', events:[
+    {date:'07 Feb', desc:'Deposit January TDS'},
+    {date:'15 Feb', desc:'Issue Form 16A for Q3'},
+    {date:'Feb', desc:'Collect Form 12BB investment proofs from employees'},
+  ]},
+  {month:'March 2026', events:[
+    {date:'07 Mar', desc:'Deposit February TDS'},
+    {date:'31 Mar', desc:'Year-end provisions: deduct TDS on all accruals | 194IB: tenants deduct rent TDS'},
+  ]},
+];
+
+function buildCalendar() {
+  const cal = document.getElementById('compliance-calendar');
+  if (!cal || cal.children.length) return;
+  calData.forEach(m => {
+    const evts = m.events.map(e => `<div class="cal-event"><span class="cal-date">${e.date}</span><span class="cal-desc">${e.desc}</span></div>`).join('');
+    cal.innerHTML += `<div class="cal-card"><div class="cal-month">${m.month}</div><div class="cal-events">${evts}</div></div>`;
+  });
+}
+
+// ── FAQ ───────────────────────────────────────────────────────
+const faqs = [
+  {q:'Is TDS applicable on advance payment?', a:'Yes. TDS is triggered at the earlier of credit or payment. Advance payments qualify as "payment," so TDS must be deducted at the time of advance, even before invoice is raised.'},
+  {q:'Should TDS be deducted on the GST portion of an invoice?', a:'No. Per CBDT Circular 23/2017, if GST is separately mentioned on the invoice, TDS is deducted only on the base amount excluding GST. If GST is not separately shown, TDS applies on the full invoice amount.'},
+  {q:'What if the payee gives Form 15G or 15H?', a:'Form 15G (non-senior individuals) and Form 15H (senior citizens ≥60) are self-declarations that income will not exceed the taxable limit. On receipt, the deductor is not required to deduct TDS. However, the deductor must report these declarations in quarterly returns.'},
+  {q:'Can TDS be deducted on rent paid to a religious trust?', a:'Yes, unless the trust has obtained a nil/lower deduction certificate u/s 197. TDS sections do not provide automatic exemption for charitable or religious trusts. The trust should apply in Form 13 on TRACES.'},
+  {q:'What if the seller\'s PAN is not provided for property purchase (194IA)?', a:'TDS must be deducted @20% instead of 1% as per Section 206AA, since no PAN was furnished. Always collect the seller\'s PAN before executing the property transaction.'},
+  {q:'How to handle TDS when an invoice is in foreign currency?', a:'Convert the foreign currency to INR at the telegraphic transfer buying rate (TT buying rate) of the State Bank of India on the date of payment or date of credit, whichever is earlier. Use this INR amount as the base for TDS.'},
+  {q:'What happens if TDS return is filed with wrong PAN of deductee?', a:'The deductee will not get TDS credit in Form 26AS. File a correction return (Type C3) on TRACES to update the PAN. A demand may remain raised until the correction is processed and matched.'},
+  {q:'What is the consequence of deducting TDS at wrong (lower) rate?', a:'Short deduction is treated as default. Interest u/s 201(1A) @ 1% per month is levied on the shortfall from the date it was deductible. Additionally, penalty u/s 271C equal to the short-deducted amount can be levied. File a correction return and pay the shortfall.'},
+  {q:'How to check if a vendor is subject to higher TDS under Section 206AB?', a:'Use the "Compliance Check for Section 206AB/206CCA" functionality on the TRACES portal. It accepts bulk PAN verification. Run this check quarterly and maintain a screenshot/report as compliance documentation.'},
+  {q:'Is TDS applicable on reimbursements paid to contractors?', a:'Pure reimbursements supported by third-party bills, incurred on behalf of the payer and not part of contractual fee, are generally not subject to TDS (per CBDT Circular 715/1995). However, lump-sum "reimbursement" clauses in agreements are subject to TDS. Always examine the substance of the payment.'},
+  {q:'What is the due date for depositing March TDS?', a:'For non-government deductors, TDS deducted in March must be deposited by 30th April (extended due date). For other months, the due date is the 7th of the following month.'},
+  {q:'Can a deductor be absolved of TDS default if the payee paid tax?', a:'Yes, partly. Under Section 201(1), if the deductee has included the income in their ITR and paid tax thereon, the demand under 201(1) may be dropped. However, the deductor is still liable for interest under 201(1A) and cannot be fully absolved of that.'},
+];
+
+function buildFAQ() {
+  const container = document.getElementById('faq-container');
+  if (!container || container.children.length) return;
+  faqs.forEach((f, i) => {
+    container.innerHTML += `<div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})">
+        <span>${f.q}</span>
+        <span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>`;
+  });
+}
+
+function toggleFAQ(i) {
+  const item = document.getElementById(`faq-${i}`);
+  item.classList.toggle('open');
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  buildReckoner();
+  buildCalendar();
+  buildFAQ();
+
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+      n.classList.add('active');
+      const sec = (n.getAttribute('onclick')||'').match(/'(ch-[^']+)'/);
+      if (sec) {
+        if (sec[1] === 'ch-reckoner') buildReckoner();
+        if (sec[1] === 'ch-calendar') buildCalendar();
+        if (sec[1] === 'ch-faq') buildFAQ();
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
